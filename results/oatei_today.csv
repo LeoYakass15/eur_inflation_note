@@ -1,0 +1,5 @@
+bond,years,real_yield_%,nominal_OAT_yield_%,bond_breakeven_%,swap_rate_%,swap_minus_bond_bp,market_dirty,swap_model_dirty,model_minus_market,index_ratio_BBG,index_ratio_ECB_data
+OATei 0.1% 2031,4.7,2.021,4.238,2.173,2.192,2.0,91.566,91.721,0.155,1.27128,1.27159
+OATei 3.15% 2032,5.7,2.213,4.288,2.03,2.15,12.0,105.993,106.757,0.765,1.64666,1.65608
+OATei 1.8% 2040,13.7,2.922,4.907,1.928,2.136,21.0,88.107,89.32,1.213,1.52533,1.52791
+OATei 0.1% 2053,26.7,2.96,5.252,2.226,2.244,2.0,47.806,46.389,-1.417,1.24822,1.24846

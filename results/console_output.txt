@@ -1,0 +1,135 @@
+
+======================================================================
+1. Euro inflation curve from zero-coupon swaps (Bloomberg, 23/11/2026)
+======================================================================
+Last published HICP ex tobacco: 2026-10 = 104.78  (base month of today's swaps: 2026-08 = 103.66)
+Seasonality (average effect on the monthly change, %):
+month
+1    -0.90
+2     0.26
+3     0.86
+4     0.30
+5     0.02
+6     0.06
+7    -0.47
+8     0.00
+9     0.17
+10    0.15
+11   -0.46
+12    0.00
+ tenor  swap_%  expected_HICP  fwd_yoy_in_that_year_%
+     1   2.928        106.695                   2.928
+     2   2.490        108.887                   2.054
+     3   2.314        111.023                   1.962
+     5   2.168        115.392                   1.948
+     7   2.117        120.029                   1.989
+    10   2.109        127.718                   2.091
+    15   2.146        142.545                   2.221
+    20   2.201        160.225                   2.366
+    30   2.265        202.965                   2.393
+
+============================================================
+2. OAT€i: yields, breakevens and pricing with the swap curve
+============================================================
+Nominal OATs: my yield vs Bloomberg, z-spread over the ECB AAA curve
+  OAT 3.25% 2032   price   95.420  yield 4.2382% (BBG 4.2382%)  spread over AAA 104 bp
+  OAT 3.7% 2036    price   91.351  yield 4.8098% (BBG 4.8098%)  spread over AAA 136 bp
+  OAT 4.4% 2057    price   85.787  yield 5.3538% (BBG 5.3538%)  spread over AAA 163 bp
+            bond  years  real_yield_%  nominal_OAT_yield_%  bond_breakeven_%  swap_rate_%  swap_minus_bond_bp  market_dirty  swap_model_dirty  model_minus_market
+ OATei 0.1% 2031    4.7         2.021                4.238             2.173        2.192                 2.0        91.566            91.721               0.155
+OATei 3.15% 2032    5.7         2.213                4.288             2.030        2.150                12.0       105.993           106.757               0.765
+ OATei 1.8% 2040   13.7         2.922                4.907             1.928        2.136                21.0        88.107            89.320               1.213
+ OATei 0.1% 2053   26.7         2.960                5.252             2.226        2.244                 2.0        47.806            46.389              -1.417
+
+Index ratio check (Bloomberg vs my calculation with ECB HICP data):
+            bond  index_ratio_BBG  index_ratio_ECB_data
+ OATei 0.1% 2031          1.27128               1.27159
+OATei 3.15% 2032          1.64666               1.65608
+ OATei 1.8% 2040          1.52533               1.52791
+ OATei 0.1% 2053          1.24822               1.24846
+
+===============================================================
+3. 10-year note: max(HICP YoY, 0%) + fixed coupon, 100% capital
+===============================================================
+Normal vol of YoY inflation (standard deviation of HICP YoY 2004-2026): 1.96%
+      fwd_yoy_%     df  pv_yoy_swap  pv_floor  prob_floor_%
+year                                                       
+1         2.928  0.961        2.814     0.057         6.805
+2         2.054  0.923        1.895     0.138        14.779
+3         1.962  0.886        1.738     0.145        15.888
+4         1.948  0.850        1.656     0.141        16.060
+5         1.948  0.815        1.587     0.135        16.060
+6         1.989  0.780        1.551     0.125        15.555
+7         1.989  0.745        1.483     0.119        15.555
+8         2.091  0.712        1.488     0.103        14.350
+9         2.091  0.679        1.419     0.098        14.350
+10        2.091  0.647        1.352     0.093        14.350
+
+Issuer curve: AAA + 1.00%  (10y zero rate 4.36%)
+  zero-coupon bond       64.66
+  10 YoY inflation swaps  16.98
+  10 floors at 0%         1.15   (= 14 bp of coupon per year)
+  bank margin             2.00
+  left for the fixed coupon: 15.20  / annuity 7.996  =>  fixed add-on 1.90% per year
+
+Term sheet: coupon = max(HICP YoY, 0%) + 1.90% every year for 10 years, 100% capital at maturity
+
+Sensitivity of the fixed coupon to the vol and to the issuer's funding spread:
+issuer spread %   0.5   1.0   1.5
+vol %                            
+0.00             1.54  2.05  2.56
+1.00             1.53  2.04  2.55
+1.96             1.39  1.90  2.41
+3.00             1.11  1.62  2.13
+
+=============================================
+4. What the floor does: history and scenarios
+=============================================
+August-on-August HICP ex tobacco, years when the 0% floor would have paid:
+month
+2009-08   -0.31
+2020-08   -0.33
+Freq: M
+                       scenario  avg inflation %  years floor used  avg coupon %  note yield %  real yield %  without floor, yield %
+                Market forwards             2.11                 0          4.01          4.02          1.92                    4.02
+               Repeat 2013-2022             1.85                 1          3.78          3.62          1.78                    3.60
+      Deflation 2028-2031 (-1%)             0.92                 4          3.23          3.21          2.29                    2.81
+Energy shock (repeat 2021-2026)             3.30                 0          5.20          5.39          2.10                    5.39
+
+======================================================================
+5. Inflation swaps vs realised inflation (Bloomberg monthly 2004-2026)
+======================================================================
+tenor                                  5y         10y
+trades                                214         154
+first start                    2004-04-30  2004-04-30
+last start                     2022-01-31  2017-01-31
+avg swap rate %                      1.58        1.96
+avg realised %                       1.99         1.7
+avg error (realised - swap) %        0.41       -0.26
+buyer wins %                         39.7        30.5
+avg P&L buyer (per 100)              2.33       -2.98
+
+5y swap: average by start year
+      swap_%  realised_%  pnl_buyer
+year                               
+2004    2.26        1.96      -1.65
+2005    2.08        1.85      -1.26
+2006    2.18        1.88      -1.59
+2007    2.23        2.04      -1.05
+2008    2.18        1.69      -2.69
+2009    1.88        1.66      -1.20
+2010    1.68        1.45      -1.22
+2011    2.00        0.98      -5.43
+2012    1.75        0.73      -5.37
+2013    1.51        0.71      -4.18
+2014    1.09        0.88      -1.12
+2015    0.95        0.95      -0.02
+2016    0.84        1.19       1.87
+2017    1.25        2.33       5.80
+2018    1.40        3.46      11.36
+2019    0.98        3.67      14.77
+2020    0.67        4.00      18.27
+2021    1.62        4.26      14.83
+2022    2.30        4.26      11.16
+
+Charts saved in results/
